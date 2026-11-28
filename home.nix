@@ -22,6 +22,7 @@
     ./modules/bash
     ./modules/starship
     ./modules/neovim
+    ./modules/claude-code
     ./modules/vscodium
     ./modules/rust
     ./modules/bat
