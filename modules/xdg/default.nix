@@ -1,9 +1,10 @@
 { config, ... }:
 
 {
+  home.preferXdgDirectories = true;
+
   xdg = {
     enable = true;
-    localBinInPath = true;
 
     userDirs = {
       enable = true;
@@ -18,6 +19,4 @@
       projects = null;
     };
   };
-
-  home.preferXdgDirectories = true;
 }

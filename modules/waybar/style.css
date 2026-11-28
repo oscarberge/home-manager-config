@@ -1,179 +1,116 @@
+@define-color background #181B20;
+@define-color foreground #D8DEE9;
+@define-color muted #7F8997;
+@define-color accent #88C0D0;
+@define-color border #313943;
+@define-color warning #D6B77A;
+@define-color error #D4777E;
+
 * {
-  font-size: @FONT_SIZE @px;
-  font-family: @FONT_FAMILY @;
-}
-
-window#waybar {
-  min-height: @BAR_HEIGHT @px;
-  color: @foreground;
-  background-color: @background;
-}
-
-.modules-left,
-.modules-center,
-.modules-right {
-  min-height: @BAR_HEIGHT @px;
-  margin: 0;
-  padding: 0;
-  border: none;
-  border-radius: 0;
-  background: transparent;
-}
-
-.modules-left {
-  margin-left: @EDGE_INSET @px;
-}
-
-.modules-right {
-  margin-right: @EDGE_INSET @px;
-}
-
-#custom-launcher,
-#clock,
-#pulseaudio,
-#bluetooth,
-#network,
-#power-profiles-daemon,
-#battery {
-  min-height: @BAR_HEIGHT @px;
-  margin: 0;
-  padding: 0;
-  color: @foreground;
-  transition: color @COLOR_TRANSITION_DURATION @s ease;
-}
-
-#pulseaudio,
-#bluetooth,
-#network,
-#power-profiles-daemon,
-#battery {
-  margin-left: @RIGHT_MODULE_GAP_ADDITION @px;
-}
-
-#custom-launcher:hover,
-#clock:hover,
-#pulseaudio:hover,
-#bluetooth:hover,
-#network:hover,
-#power-profiles-daemon:hover,
-#battery:hover {
-  color: @foreground_hover;
-}
-
-tooltip {
-  color: @foreground;
-  background-color: @background;
-  border: none;
+  font-family: "JetBrainsMono Nerd Font Propo";
+  font-size: 16px;
   border-radius: 0;
   box-shadow: none;
 }
 
-#workspaces button {
-  all: unset;
-  min-width: 0;
-  min-height: @BAR_HEIGHT @px;
-  margin: 0;
-  padding: 0;
-  color: @muted;
-  transition: color @COLOR_TRANSITION_DURATION @s ease;
+window#waybar {
+  background: @background;
 }
 
-#workspaces button:hover {
-  color: @muted_hover;
+#custom-launcher:hover,
+#cpu:hover,
+#network:hover,
+#bluetooth:hover,
+#pulseaudio:hover,
+#power-profiles-daemon:hover {
+  opacity: 0.5;
 }
 
-#workspaces button.focused {
+#custom-launcher,
+#cpu,
+#clock,
+#mpris,
+#custom-menu,
+#tray,
+#privacy,
+#network,
+#bluetooth,
+#pulseaudio,
+#backlight,
+#power-profiles-daemon,
+#battery {
   color: @foreground;
-  font-weight: bold;
+  padding: 6px 0;
 }
 
-#workspaces button.focused:hover {
-  color: @foreground_hover;
+/* Custom labels do not expand horizontally; give them the bar's full width. */
+#custom-launcher,
+#custom-menu {
+  min-width: 34px;
 }
 
+#workspaces button {
+  color: @muted;
+  padding: 0;
+}
+#workspaces button.active {
+  color: @accent;
+}
 #workspaces button.urgent {
-  color: @alert;
-}
-
-#workspaces button.urgent:hover {
-  color: @alert_hover;
-}
-
-#battery.charging {
-  color: @charging;
-}
-
-#battery.charging:hover {
-  color: @charging_hover;
-}
-
-#battery.warning:not(.charging) {
   color: @warning;
 }
 
-#battery.warning:not(.charging):hover {
-  color: @warning_hover;
+#privacy {
+  margin: 4px;
+  color: @accent;
 }
 
-#battery.critical:not(.charging) {
-  color: @alert;
-  transition: none;
-  animation: blink 1.3s steps(13, end) infinite;
+#network.disabled,
+#network.disconnected,
+#bluetooth.disabled,
+#bluetooth.off,
+#pulseaudio.sink-muted:not(.microphone),
+#pulseaudio.microphone.source-muted {
+  color: @muted;
 }
 
-#battery.critical:not(.charging):hover {
-  color: @alert_hover;
-  animation-name: blink-hover;
+#battery.charging {
+  color: @accent;
+}
+#battery.critical:not(.charging):not(.plugged) {
+  color: @error;
 }
 
-#power-profiles-daemon.performance {
-  color: @performance;
+tooltip {
+  background: @background;
+  border: 1px solid @border;
+}
+tooltip * {
+  color: @foreground;
+  margin: 2px;
+  background: @background;
 }
 
-#power-profiles-daemon.performance:hover {
-  color: @performance_hover;
+#pulseaudio-slider,
+#backlight-slider {
+  min-height: 80px;
 }
 
-#power-profiles-daemon.power-saver {
-  color: @power_saver;
+#pulseaudio-slider slider,
+#backlight-slider slider {
+  background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
 }
 
-#power-profiles-daemon.power-saver:hover {
-  color: @power_saver_hover;
+#pulseaudio-slider trough,
+#backlight-slider trough {
+  min-width: 8px;
+  background: @border;
 }
 
-@keyframes blink {
-  0% {
-    color: @alert;
-  }
-
-  76.9230769231% {
-    color: @alert;
-  }
-
-  80.7692307692% {
-    color: rgba(0, 0, 0, 0);
-  }
-
-  100% {
-    color: rgba(0, 0, 0, 0);
-  }
-}
-
-@keyframes blink-hover {
-  0% {
-    color: @alert_hover;
-  }
-
-  76.9230769231% {
-    color: @alert_hover;
-  }
-
-  80.7692307692% {
-    color: rgba(0, 0, 0, 0);
-  }
-
-  100% {
-    color: rgba(0, 0, 0, 0);
-  }
+#pulseaudio-slider highlight,
+#backlight-slider highlight {
+  background: @accent;
 }

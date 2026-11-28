@@ -2,30 +2,30 @@
 
 {
   imports = [
-    ./modules/sway
-    ./modules/swayidle
-    ./modules/lock-screen
+    ./modules/hyprland
+    ./modules/hyprlauncher
+    ./modules/hypridle
+    ./modules/hyprlock
+    ./modules/hyprpaper
+    ./modules/hyprsunset
     ./modules/waybar
+    ./modules/swaync
+    ./modules/swayosd
     ./modules/fonts
     ./modules/cursor
+    ./modules/xdg
     ./modules/gtk
+    ./modules/batsignal
+    ./modules/direnv
     ./modules/git
+    ./modules/ghostty
+    ./modules/bash
+    ./modules/starship
+    ./modules/neovim
+    ./modules/vscodium
+    ./modules/rust
     ./modules/bat
     ./modules/btop
-    ./modules/neovim
-    ./modules/ghostty
-    ./modules/fuzzel
-    ./modules/vscodium
-    ./modules/starship
-    ./modules/xdg
-    ./modules/wlsunset
-    ./modules/batsignal
-    ./modules/swaync
-    ./modules/bash
-    ./modules/java
-    ./modules/swayosd
-    ./modules/rust
-    ./modules/direnv
   ];
 
   home.username = username;
@@ -34,6 +34,8 @@
 
   home.packages = with pkgs; [
     networkmanager
+    kdePackages.dolphin
+    hyprshutdown
     wl-clipboard
     grim
     slurp
@@ -58,6 +60,7 @@
   programs.opencode.enable = true;
   programs.prismlauncher.enable = true;
 
+  services.hyprpolkitagent.enable = true;
   services.cliphist.enable = true;
 
   programs.home-manager.enable = true;
