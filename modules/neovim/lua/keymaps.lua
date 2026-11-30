@@ -1,5 +1,5 @@
 local map = vim.keymap.set
 
 -- Exit insert mode
-map("i", "jk", "<esc>")
-map("i", "kj", "<esc>")
+map("i", "aø", "<esc>")
+map("i", "øa", "<esc>")
