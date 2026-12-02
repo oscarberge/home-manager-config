@@ -62,7 +62,11 @@
   programs.prismlauncher.enable = true;
 
   services.hyprpolkitagent.enable = true;
+  services.network-manager-applet.enable = true;
   services.cliphist.enable = true;
+
+  # Start nm-applet with --indicator so its icon appears in Waybar's tray
+  xsession.preferStatusNotifierItems = true;
 
   programs.home-manager.enable = true;
 }
