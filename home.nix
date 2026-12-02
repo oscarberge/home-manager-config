@@ -34,8 +34,6 @@
   home.stateVersion = "26.05";
 
   home.packages = with pkgs; [
-    networkmanager
-    kdePackages.dolphin
     hyprshutdown
     wl-clipboard
     grim
@@ -44,6 +42,7 @@
     pavucontrol
     bluetui
     binutils
+    kdePackages.dolphin
     nil
     nixfmt
     python3
