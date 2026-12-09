@@ -18,5 +18,15 @@
       videos = "${config.home.homeDirectory}/videos";
       projects = null;
     };
+
+    mimeApps = {
+      enable = true;
+
+      defaultApplications = {
+        "image/*" = [ "org.gnome.Loupe.desktop" ];
+        "video/*" = [ "io.github.celluloid_player.Celluloid.desktop" ];
+        "audio/*" = [ "org.gnome.Decibels.desktop" ];
+      };
+    };
   };
 }

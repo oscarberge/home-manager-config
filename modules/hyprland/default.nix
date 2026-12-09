@@ -1,6 +1,81 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
+  programs.rofi = {
+    enable = true;
+    plugins = [ pkgs.rofi-calc ];
+    settings = {
+      modes = [ "drun" ];
+      show-icons = false;
+    };
+    theme = "campfire";
+  };
+
+  xdg.dataFile."rofi/themes/campfire.rasi".text = ''
+    * {
+      font: "Inter 11";
+      background-color: transparent;
+      text-color: #EDF4F1;
+      border: 0;
+      margin: 0;
+      padding: 0;
+    }
+
+    window {
+      location: center;
+      anchor: center;
+      width: 440px;
+      background-color: #14232C;
+      border-radius: 16px;
+    }
+
+    mainbox {
+      children: [ inputbar, listview ];
+      padding: 12px;
+      spacing: 8px;
+    }
+
+    inputbar {
+      children: [ entry ];
+      background-color: #1A2C36;
+      border-radius: 8px;
+      padding: 9px 12px;
+    }
+
+    entry {
+      placeholder: "Search…";
+      placeholder-color: #A9BCC2;
+    }
+
+    listview {
+      lines: 6;
+      fixed-height: false;
+      scrollbar: false;
+      spacing: 2px;
+    }
+
+    element {
+      children: [ element-text ];
+      border-radius: 8px;
+      padding: 7px 12px;
+    }
+
+    element-text {
+      text-color: inherit;
+      vertical-align: 0.5;
+    }
+
+    element normal.normal, element alternate.normal {
+      background-color: transparent;
+      text-color: #EDF4F1;
+    }
+
+    element selected {
+      background-color: #3F3023;
+      text-color: #FFB45D;
+    }
+  '';
+
   wayland.windowManager.hyprland = {
     enable = true;
     package = null;

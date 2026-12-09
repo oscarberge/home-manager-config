@@ -1,10 +1,11 @@
-@define-color background #181B20;
-@define-color foreground #D8DEE9;
-@define-color muted #7F8997;
-@define-color accent #88C0D0;
-@define-color border #313943;
-@define-color warning #D6B77A;
-@define-color error #D4777E;
+@define-color background #101A20;
+@define-color foreground #EDF4F1;
+@define-color muted #839BA4;
+@define-color accent #FFB45D;
+@define-color signal #80D3DE;
+@define-color border #385460;
+@define-color warning #F3D584;
+@define-color error #FF9890;
 
 * {
   font-family: "JetBrainsMono Nerd Font Propo";
@@ -62,7 +63,7 @@ window#waybar {
 
 #privacy {
   margin: 4px;
-  color: @accent;
+  color: @signal;
 }
 
 #network.disabled,
@@ -75,7 +76,7 @@ window#waybar {
 }
 
 #battery.charging {
-  color: @accent;
+  color: @signal;
 }
 #battery.critical:not(.charging):not(.plugged) {
   color: @error;
@@ -112,5 +113,5 @@ tooltip * {
 
 #pulseaudio-slider highlight,
 #backlight-slider highlight {
-  background: @accent;
+  background: @signal;
 }

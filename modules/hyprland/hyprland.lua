@@ -28,7 +28,7 @@ hl.monitor({
 -- Set programs that you use
 local terminal = "ghostty"
 local fileManager = "nautilus"
-local menu = "hyprlauncher"
+local menu = "rofi -show drun"
 
 -------------------
 ---- AUTOSTART ----
@@ -79,14 +79,14 @@ local menu = "hyprlauncher"
 -- Refer to https://wiki.hypr.land/configuring/core/config-options/
 hl.config({
 	general = {
-		gaps_in = 5,
-		gaps_out = 20,
+		gaps_in = 4,
+		gaps_out = 10,
 
 		border_size = 2,
 
 		col = {
-			active_border = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
-			inactive_border = "rgba(595959aa)",
+			active_border = "rgba(ffb45dff)",
+			inactive_border = "rgba(385460ff)",
 		},
 
 		-- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -107,17 +107,15 @@ hl.config({
 		inactive_opacity = 1.0,
 
 		shadow = {
-			enabled = true,
-			range = 4,
-			render_power = 3,
-			color = 0xee1a1a1a,
+			enabled = false,
 		},
 
 		blur = {
+			enabled = false,
+		},
+
+		wobble = {
 			enabled = true,
-			size = 3,
-			passes = 1,
-			vibrancy = 0.1696,
 		},
 	},
 
@@ -126,23 +124,22 @@ hl.config({
 	},
 })
 
--- Default curves and animations, see https://wiki.hypr.land/configuring/core/animations/
+-- Curves and animations, see https://wiki.hypr.land/configuring/core/animations/
 hl.curve("easeOutQuint", { type = "bezier", points = { { 0.23, 1 }, { 0.32, 1 } } })
+hl.curve("easeOutCubic", { type = "bezier", points = { { 0.215, 0.61 }, { 0.355, 1 } } })
 hl.curve("easeInOutCubic", { type = "bezier", points = { { 0.65, 0.05 }, { 0.36, 1 } } })
 hl.curve("linear", { type = "bezier", points = { { 0, 0 }, { 1, 1 } } })
 hl.curve("almostLinear", { type = "bezier", points = { { 0.5, 0.5 }, { 0.75, 1 } } })
 hl.curve("quick", { type = "bezier", points = { { 0.15, 0 }, { 0.1, 1 } } })
 
--- Default springs
-hl.curve("easy", { type = "spring", mass = 1, stiffness = 238.1191, damping = 24.21279333 })
-
 hl.animation({ leaf = "global", enabled = true, speed = 10, bezier = "default" })
-hl.animation({ leaf = "border", enabled = true, speed = 5.39, bezier = "easeOutQuint" })
-hl.animation({ leaf = "windows", enabled = true, speed = 4.79, spring = "easy" })
-hl.animation({ leaf = "windowsIn", enabled = true, speed = 4.1, spring = "easy", style = "popin 87%" })
-hl.animation({ leaf = "windowsOut", enabled = true, speed = 1.49, bezier = "linear", style = "popin 87%" })
-hl.animation({ leaf = "fadeIn", enabled = true, speed = 1.73, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeOut", enabled = true, speed = 1.46, bezier = "almostLinear" })
+hl.animation({ leaf = "border", enabled = true, speed = 1.2, bezier = "easeOutQuint" })
+hl.animation({ leaf = "windows", enabled = true, speed = 2.5, bezier = "easeOutCubic" })
+-- 100% pop-in leaves the window geometry unchanged; only the fade is visible.
+hl.animation({ leaf = "windowsIn", enabled = true, speed = 1.6, bezier = "easeOutQuint", style = "popin 100%" })
+hl.animation({ leaf = "windowsOut", enabled = true, speed = 1.6, bezier = "easeOutQuint", style = "popin 100%" })
+hl.animation({ leaf = "fadeIn", enabled = true, speed = 1.6, bezier = "easeOutQuint" })
+hl.animation({ leaf = "fadeOut", enabled = true, speed = 1.6, bezier = "easeOutQuint" })
 hl.animation({ leaf = "fade", enabled = true, speed = 3.03, bezier = "quick" })
 hl.animation({ leaf = "layers", enabled = true, speed = 3.81, bezier = "easeOutQuint" })
 hl.animation({ leaf = "layersIn", enabled = true, speed = 4, bezier = "easeOutQuint", style = "fade" })
@@ -164,6 +161,14 @@ hl.window_rule({
 	border_size = 0,
 	rounding = 0,
 })
+
+-- Wobble is a separate window effect; keep tiled layouts rigid.
+hl.window_rule({
+	name = "no-wobble-tiled",
+	match = { float = false },
+	no_wobble = true,
+})
+
 -- hl.workspace_rule({ workspace = "f[1]",   gaps_out = 0, gaps_in = 0 })
 -- hl.window_rule({
 --     name  = "no-gaps-f1",
@@ -201,6 +206,8 @@ hl.config({
 	misc = {
 		force_default_wallpaper = 1, -- Set to 0 or 1 to disable the anime mascot wallpapers
 		disable_hyprland_logo = true, -- If true disables the random hyprland logo / anime girl background. :(
+		disable_splash_rendering = true,
+		background_color = "rgba(080d12ff)",
 	},
 })
 
@@ -244,11 +251,20 @@ local mod = "SUPER" -- Sets "Windows" key as main modifier
 
 local shutdownCmd = "command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"
 local clipboardSelectCmd = [[
-  selection=$(cliphist list | hyprlauncher --dmenu) && 
+  selection=$(cliphist list | rofi -dmenu -no-custom -display-columns 2) &&
   printf '%s\n' "$selection" | cliphist decode | wl-copy
 ]]
+local calculatorCmd = [[
+  result=$(rofi -show calc -modes calc -no-sort -terse -no-history \
+    -hint-welcome '' \
+    -theme-str 'mainbox { children: [ inputbar, message, listview ]; }' \
+    -theme-str 'listview { lines: 0; }' \
+    -theme-str 'entry { placeholder: "Calculate…"; }') &&
+  [ -n "$result" ] &&
+  printf '%s' "$result" | wl-copy
+]]
 local screengrabCmd = [[
-    geometry=$(slurp) &&
+    geometry=$(slurp -b '#080D128C' -c '#FFB45DFF' -s '#80D3DE14' -w 2) &&
     grim -g "$geometry" - | wl-copy --type image/png
 ]]
 
@@ -258,6 +274,7 @@ hl.bind(mod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mod .. " + Escape", hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mod .. " + SHIFT + N", hl.dsp.exec_cmd("swaync-client -t -sw"))
 hl.bind(mod .. " + SHIFT + V", hl.dsp.exec_cmd(clipboardSelectCmd))
+hl.bind(mod .. " + C", hl.dsp.exec_cmd(calculatorCmd))
 hl.bind(mod .. " + SPACE", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mod .. " + F", hl.dsp.window.fullscreen({ action = "toggle", mode = "fullscreen" }))
 hl.bind(mod .. " + SHIFT + Q", hl.dsp.window.close())
@@ -368,13 +385,12 @@ hl.window_rule({
 	no_focus = true,
 })
 
--- Layer rules also return a handle.
--- local overlayLayerRule = hl.layer_rule({
---     name  = "no-anim-overlay",
---     match = { namespace = "^my-overlay$" },
---     no_anim = true,
--- })
--- overlayLayerRule:set_enabled(false)
+-- SwayNC already animates its cards; don't animate the layer a second time.
+hl.layer_rule({
+	name = "swaync-native-animation",
+	match = { namespace = "^swaync-(control-center|notification-window)$" },
+	no_anim = true,
+})
 
 -- Hyprland-run windowrule
 hl.window_rule({

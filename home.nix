@@ -43,6 +43,9 @@
     bluetui
     binutils
     nautilus
+    loupe
+    celluloid
+    decibels
     nil
     nixfmt
     python3

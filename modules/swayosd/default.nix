@@ -3,7 +3,7 @@
 {
   services.swayosd = {
     enable = true;
-    topMargin = 0.95;
+    topMargin = 0.96;
     stylePath = ./style.css;
   };
 }

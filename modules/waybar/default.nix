@@ -41,7 +41,7 @@
         format = "";
         align = 0.5;
         tooltip = false;
-        on-click = "hyprlauncher";
+        on-click = "rofi -show drun";
         on-click-right = "${pkgs.ghostty}/bin/ghostty";
       };
 
