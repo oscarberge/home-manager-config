@@ -42,7 +42,7 @@
     pavucontrol
     bluetui
     binutils
-    kdePackages.dolphin
+    nautilus
     nil
     nixfmt
     python3
