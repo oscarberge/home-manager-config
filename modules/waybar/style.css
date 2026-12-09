@@ -1,9 +1,11 @@
 @define-color background #101A20;
 @define-color foreground #EDF4F1;
+@define-color hover #233B47;
 @define-color muted #839BA4;
 @define-color accent #FFB45D;
 @define-color signal #80D3DE;
 @define-color border #385460;
+@define-color edge #64828D;
 @define-color warning #F3D584;
 @define-color error #FF9890;
 
@@ -31,7 +33,6 @@ window#waybar {
 #cpu,
 #clock,
 #mpris,
-#custom-menu,
 #tray,
 #privacy,
 #network,
@@ -39,15 +40,38 @@ window#waybar {
 #pulseaudio,
 #backlight,
 #power-profiles-daemon,
-#battery {
+#battery,
+#image.tray-chevron image {
   color: @foreground;
   padding: 6px 0;
 }
 
+#tray menu {
+  background-color: @background;
+  color: @foreground;
+  border: 1px solid @edge;
+}
+
+#tray menuitem:hover {
+  background-color: @hover;
+  color: @foreground;
+}
+
 /* Custom labels do not expand horizontally; give them the bar's full width. */
-#custom-launcher,
-#custom-menu {
+#custom-launcher {
   min-width: 34px;
+}
+
+/* The original 16 pt label used a 29 px line box plus the padding above. */
+#image.tray-chevron image {
+  min-width: 34px;
+  min-height: 29px;
+  -gtk-icon-transform: rotate(180deg);
+  transition: -gtk-icon-transform 120ms ease-out;
+}
+
+#extras.expanded #image.tray-chevron image {
+  -gtk-icon-transform: rotate(0deg);
 }
 
 #workspaces button {

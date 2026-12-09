@@ -112,14 +112,14 @@
           transition-left-to-right = false;
         };
         modules = [
-          "custom/menu"
+          "image#tray-chevron"
           "tray"
         ];
       };
 
-      "custom/menu" = {
-        format = "<span size='16pt'>󰅃</span>";
-        align = 0.5;
+      "image#tray-chevron" = {
+        path = "${./tray-chevron.svg}";
+        size = 22;
         tooltip = false;
       };
 
