@@ -388,8 +388,6 @@ hl.window_rule({
 for _, class in ipairs({
 	"pavucontrol",
 	[[org\.pulseaudio\.pavucontrol]],
-	[[org\.prismlauncher\.PrismLauncher]],
-	"localsend_app",
 }) do
 	hl.window_rule({
 		match = { class = class },

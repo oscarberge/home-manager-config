@@ -10,8 +10,8 @@
       wallpaper = [
         {
           monitor = "";
-          path = "${config.home.homeDirectory}/pictures/elden-ring-madness.png";
-          fit_mode = "cover";
+          path = "${config.home.homeDirectory}/pictures/outer-wilds.jpg";
+          fit_mode = "contain";
         }
       ];
     };
