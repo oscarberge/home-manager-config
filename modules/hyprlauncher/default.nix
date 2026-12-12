@@ -3,11 +3,11 @@
 {
   # Still used by hyprpolkitagent and hyprshutdown. Colors are 0xAARRGGBB.
   xdg.configFile."hypr/hyprtoolkit.conf".text = ''
-    background = 0xFF14232C
-    base = 0xFF1A2C36
-    alternate_base = 0xFF233B47
-    text = 0xFFEDF4F1
-    bright_text = 0xFFEDF4F1
+    background = 0xFF222222
+    base = 0xFF2B2B2B
+    alternate_base = 0xFF373737
+    text = 0xFFF2F2F2
+    bright_text = 0xFFF2F2F2
     accent = 0xFFFFB45D
     accent_secondary = 0xFF80D3DE
     rounding_large = 16

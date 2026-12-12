@@ -1,9 +1,9 @@
 window#osd {
-  background: #14232C;
-  border: 1px solid #64828D;
+  background: #222222;
+  border: 1px solid #909090;
   border-radius: 12px;
   box-shadow: none;
-  color: #EDF4F1;
+  color: #F2F2F2;
   min-width: 262px;
 }
 
@@ -13,7 +13,7 @@ window#osd #container {
 
 window#osd image,
 window#osd label {
-  color: #EDF4F1;
+  color: #F2F2F2;
   filter: none;
 }
 
@@ -25,7 +25,7 @@ window#osd label {
 
 window#osd image:disabled,
 window#osd label:disabled {
-  color: #A9BCC2;
+  color: #BDBDBD;
   opacity: 1;
 }
 
@@ -39,7 +39,7 @@ window#osd segmentedprogress {
 window#osd progressbar trough,
 window#osd progressbar progress,
 window#osd segmentedprogress segment {
-  background: #385460;
+  background: #505050;
   border: none;
   border-radius: 3px;
   box-shadow: none;

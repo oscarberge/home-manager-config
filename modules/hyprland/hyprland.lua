@@ -86,7 +86,7 @@ hl.config({
 
 		col = {
 			active_border = "rgba(ffb45dff)",
-			inactive_border = "rgba(385460ff)",
+			inactive_border = "rgba(505050ff)",
 		},
 
 		-- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -207,7 +207,7 @@ hl.config({
 		force_default_wallpaper = 1, -- Set to 0 or 1 to disable the anime mascot wallpapers
 		disable_hyprland_logo = true, -- If true disables the random hyprland logo / anime girl background. :(
 		disable_splash_rendering = true,
-		background_color = "rgba(080d12ff)",
+		background_color = "rgba(0d0d0dff)",
 	},
 })
 
@@ -264,7 +264,7 @@ local calculatorCmd = [[
   printf '%s' "$result" | wl-copy
 ]]
 local screengrabCmd = [[
-    geometry=$(slurp -b '#080D128C' -c '#FFB45DFF' -s '#80D3DE14' -w 2) &&
+    geometry=$(slurp -b '#0D0D0D8C' -c '#FFB45DFF' -s '#80D3DE14' -w 2) &&
     grim -g "$geometry" - | wl-copy --type image/png
 ]]
 

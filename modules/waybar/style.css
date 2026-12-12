@@ -1,11 +1,12 @@
-@define-color background #101A20;
-@define-color foreground #EDF4F1;
-@define-color hover #233B47;
-@define-color muted #839BA4;
+@define-color background #181818;
+@define-color foreground #F2F2F2;
+@define-color hover #373737;
+@define-color muted #969696;
+@define-color muted-hover #BDBDBD;
 @define-color accent #FFB45D;
 @define-color signal #80D3DE;
-@define-color border #385460;
-@define-color edge #64828D;
+@define-color border #505050;
+@define-color edge #909090;
 @define-color warning #F3D584;
 @define-color error #FF9890;
 
@@ -97,6 +98,16 @@ window#waybar {
 #pulseaudio.sink-muted:not(.microphone),
 #pulseaudio.microphone.source-muted {
   color: @muted;
+}
+
+/* Keep these state icons legible at the existing 50% hover opacity. */
+#network.disabled:hover,
+#network.disconnected:hover,
+#bluetooth.disabled:hover,
+#bluetooth.off:hover,
+#pulseaudio.sink-muted:not(.microphone):hover,
+#pulseaudio.microphone.source-muted:hover {
+  color: @muted-hover;
 }
 
 #battery.charging {

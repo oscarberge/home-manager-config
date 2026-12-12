@@ -15,7 +15,7 @@
     * {
       font: "Inter 11";
       background-color: transparent;
-      text-color: #EDF4F1;
+      text-color: #F2F2F2;
       border: 0;
       margin: 0;
       padding: 0;
@@ -25,7 +25,7 @@
       location: center;
       anchor: center;
       width: 440px;
-      background-color: #14232C;
+      background-color: #222222;
       border-radius: 16px;
     }
 
@@ -37,14 +37,14 @@
 
     inputbar {
       children: [ entry ];
-      background-color: #1A2C36;
+      background-color: #2B2B2B;
       border-radius: 8px;
       padding: 9px 12px;
     }
 
     entry {
       placeholder: "Search…";
-      placeholder-color: #A9BCC2;
+      placeholder-color: #BDBDBD;
     }
 
     listview {
@@ -67,7 +67,7 @@
 
     element normal.normal, element alternate.normal {
       background-color: transparent;
-      text-color: #EDF4F1;
+      text-color: #F2F2F2;
     }
 
     element selected {

@@ -1,14 +1,14 @@
 :root {
-  --void: #080D12;
-  --panel: #14232C;
-  --card: #1A2C36;
-  --hover: #233B47;
-  --pressed: #304B58;
-  --line: #385460;
-  --edge: #64828D;
-  --text: #EDF4F1;
-  --muted: #A9BCC2;
-  --quiet: #839BA4;
+  --void: #0D0D0D;
+  --panel: #222222;
+  --card: #2B2B2B;
+  --hover: #373737;
+  --pressed: #444444;
+  --line: #505050;
+  --edge: #909090;
+  --text: #F2F2F2;
+  --muted: #BDBDBD;
+  --quiet: #969696;
   --ember: #FFB45D;
   --ember-hover: #FFC580;
   --ember-pressed: #E49A46;
