@@ -6,11 +6,11 @@
 
     settings.profile = [
       {
-        time = "06:00";
+        time = "05:00";
         identity = true;
       }
       {
-        time = "19:00";
+        time = "18:00";
         temperature = 3500;
       }
     ];
