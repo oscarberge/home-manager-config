@@ -80,7 +80,7 @@ window#waybar {
   padding: 0;
 }
 #workspaces button.active {
-  color: @accent;
+  color: @foreground;
 }
 #workspaces button.urgent {
   color: @warning;
