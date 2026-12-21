@@ -24,7 +24,7 @@ in
       background = [
         {
           monitor = ""; # All monitors
-          path = "${config.home.homeDirectory}/pictures/outer-wilds.jpg";
+          path = "${config.home.homeDirectory}/pictures/sote-elden-ring.jpg";
           color = "rgb(0d0d0d)";
           blur_passes = 0;
         }
