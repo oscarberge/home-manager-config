@@ -10,8 +10,8 @@
       wallpaper = [
         {
           monitor = "";
-          path = "${config.home.homeDirectory}/pictures/outer-wilds.jpg";
-          fit_mode = "contain";
+          path = "${config.home.homeDirectory}/pictures/sote-elden-ring.jpg";
+          fit_mode = "cover";
         }
       ];
     };
