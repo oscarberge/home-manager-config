@@ -7,7 +7,7 @@
     ./modules/hypridle
     ./modules/hyprlock
     ./modules/hyprpaper
-    ./modules/hyprsunset
+    ./modules/wlsunset
     ./modules/waybar
     ./modules/swaync
     ./modules/swayosd
