@@ -2,15 +2,15 @@
 
 {
   imports = [
-    ./modules/hyprland
-    ./modules/hyprlauncher
-    ./modules/hypridle
-    ./modules/hyprlock
-    ./modules/hyprpaper
-    ./modules/wlsunset
+    ./modules/niri
     ./modules/waybar
+    ./modules/rofi
+    ./modules/swayidle
+    ./modules/hyprlock
+    ./modules/hyprtoolkit
     ./modules/swaync
     ./modules/swayosd
+    ./modules/wlsunset
     ./modules/fonts
     ./modules/cursor
     ./modules/xdg
@@ -34,14 +34,12 @@
   home.stateVersion = "26.05";
 
   home.packages = with pkgs; [
-    hyprshutdown
     wl-clipboard
-    grim
-    slurp
     libnotify
     pavucontrol
     bluetui
     binutils
+    swaybg
     nautilus
     loupe
     celluloid
@@ -69,6 +67,8 @@
 
   # Start nm-applet with --indicator so its icon appears in Waybar's tray
   xsession.preferStatusNotifierItems = true;
+
+  news.display = "silent";
 
   programs.home-manager.enable = true;
 }

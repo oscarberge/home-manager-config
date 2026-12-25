@@ -3,7 +3,6 @@
 {
   programs.starship = {
     enable = true;
-    enableBashIntegration = true;
     settings = {
       battery.disabled = true;
       shlvl = {

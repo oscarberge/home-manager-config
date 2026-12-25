@@ -79,6 +79,16 @@ window#waybar {
   color: @muted;
   padding: 0;
 }
+
+/* Niri packs the label at the start; give it the bar's full width. */
+window#waybar.left #workspaces button.niri-workspace {
+  border-width: 0;
+}
+
+window#waybar.left #workspaces button.niri-workspace > box > label {
+  min-width: 34px;
+}
+
 #workspaces button.active {
   color: @foreground;
 }

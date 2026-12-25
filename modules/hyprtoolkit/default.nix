@@ -1,7 +1,7 @@
 { ... }:
 
 {
-  # Still used by hyprpolkitagent and hyprshutdown. Colors are 0xAARRGGBB.
+  # Theme for Hyprpolkitagent authentication dialogs. Colors are 0xAARRGGBB.
   xdg.configFile."hypr/hyprtoolkit.conf".text = ''
     background = 0xFF222222
     base = 0xFF2B2B2B

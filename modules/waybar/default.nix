@@ -1,5 +1,8 @@
 { pkgs, ... }:
 
+let
+  maxOutputVolume = 120; # Match the Niri volume keys.
+in
 {
   programs.waybar = {
     enable = true;
@@ -23,7 +26,7 @@
       ];
       modules-center = [
         "mpris"
-        "hyprland/workspaces"
+        "niri/workspaces"
         "privacy"
       ];
       modules-right = [
@@ -71,14 +74,11 @@
       mpris = {
         format = "<span size='14pt'>󰐎</span>";
         interval = 1;
-        on-click = "${pkgs.playerctl}/bin/playerctl play-pause";
-        on-click-right = "${pkgs.playerctl}/bin/playerctl next";
-        on-click-middle = "${pkgs.playerctl}/bin/playerctl previous";
         tooltip = true;
         tooltip-format = "{title}";
       };
 
-      "hyprland/workspaces" = {
+      "niri/workspaces" = {
         all-outputs = true;
         format = "{icon}";
         format-icons = {
@@ -176,6 +176,8 @@
         format-source-muted = "<span size='14pt'>󰍭</span>";
         on-click = "${pkgs.pulseaudio}/bin/pactl set-source-mute @DEFAULT_SOURCE@ toggle";
         on-click-right = "${pkgs.pavucontrol}/bin/pavucontrol -t 4";
+        on-scroll-up = ":";
+        on-scroll-down = ":";
         tooltip = false;
       };
 
@@ -193,7 +195,6 @@
       };
 
       pulseaudio = {
-        interval = 1;
         format = "{icon}";
         format-icons = [
           "<span size='14pt'>󰕿</span>"
@@ -203,6 +204,7 @@
         format-muted = "<span size='14pt'>󰝟</span>";
         on-click = "${pkgs.pulseaudio}/bin/pactl set-sink-mute @DEFAULT_SINK@ toggle";
         on-click-right = "${pkgs.pavucontrol}/bin/pavucontrol -t 3";
+        max-volume = maxOutputVolume;
         reverse-scrolling = true;
         tooltip = true;
         tooltip-format = "Volume: {volume}%\n{desc}";
@@ -211,7 +213,7 @@
 
       "pulseaudio/slider" = {
         min = 0;
-        max = 100;
+        max = maxOutputVolume;
         orientation = "vertical";
       };
 
