@@ -31,13 +31,15 @@
       bind-key w choose-tree -NNZw
       bind-key s choose-tree -NNZs
 
-      set -g status-style 'bg=colour237,fg=default'
-      set -g status-left '#{?client_prefix,#[reverse] PREFIX #[default],[#S]} '
-      set -g window-status-current-style 'fg=cyan,bold'
-      set -g pane-active-border-style 'fg=cyan'
+      # Match the Waybar background, text, and signal colors.
+      set -g status-style 'bg=#181818,fg=#F2F2F2'
+      set -g window-status-style 'fg=#969696'
+      set -g window-status-current-style 'fg=#80D3DE,bold'
+      set -g status-left '#{?client_prefix,#[fg=#181818,bg=#80D3DE,bold] PREFIX #[default],[#S]} '
+      set -g pane-active-border-style 'fg=#80D3DE'
 
-      set -gw tree-mode-selection-style 'fg=black,bg=cyan,bold'
-      set -gw tree-mode-border-style 'fg=cyan,bg=default'
+      set -gw tree-mode-selection-style 'fg=#181818,bg=#80D3DE,bold'
+      set -gw tree-mode-border-style 'fg=#80D3DE,bg=default'
     '';
   };
 }
