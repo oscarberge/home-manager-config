@@ -1,0 +1,14 @@
+# Home Manager
+
+For questions, inspect the relevant files or evaluate the requested setting. Distinguish what the config declares from what is active on the machine.
+
+For answers and edits, verify option names and values, package attributes, and program settings against the revisions in `flake.lock` and the system and overlays in `flake.nix`. Use matching source, docs, or evaluation; say when you can't verify something.
+
+Parse edited `.nix` files with `nix-instantiate --parse`. When a change affects the evaluated configuration, check it from the repo root and report the result:
+
+```sh
+nix eval --raw --no-write-lock-file --option allow-import-from-derivation false \
+  .#homeConfigurations.osbe.activationPackage.drvPath
+```
+
+Before any Home Manager or NixOS build, switch, or activation, including through wrappers, show the exact command and wait for explicit approval.
