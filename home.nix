@@ -2,74 +2,84 @@
 
 {
   imports = [
-    ./modules/niri
-    ./modules/waybar
-    ./modules/rofi
-    ./modules/swayidle
+    # Desktop session
+    ./modules/batsignal
+    ./modules/cursor
+    ./modules/fonts
+    ./modules/gtk
     ./modules/hyprlock
     ./modules/hyprtoolkit
+    ./modules/niri
+    ./modules/rofi
+    ./modules/swayidle
     ./modules/swaync
     ./modules/swayosd
+    ./modules/waybar
     ./modules/wlsunset
-    ./modules/fonts
-    ./modules/cursor
     ./modules/xdg
-    ./modules/gtk
-    ./modules/batsignal
-    ./modules/direnv
-    ./modules/git
-    ./modules/tmux
-    ./modules/ghostty
+
+    # Shell and terminal
     ./modules/bash
-    ./modules/starship
-    ./modules/neovim
-    ./modules/claude-code
-    ./modules/opencode
-    ./modules/vscodium
-    ./modules/rust
     ./modules/bat
     ./modules/btop
+    ./modules/ghostty
+    ./modules/starship
+    ./modules/tmux
+
+    # Development tools
+    ./modules/claude-code
+    ./modules/direnv
+    ./modules/git
+    ./modules/neovim
+    ./modules/opencode
+    ./modules/rust
+    ./modules/vscodium
   ];
 
-  home.username = username;
-  home.homeDirectory = "/home/${username}";
-  home.stateVersion = "26.05";
+  home = {
+    inherit username;
+    homeDirectory = "/home/${username}";
+    stateVersion = "26.05";
 
-  home.packages = with pkgs; [
-    wl-clipboard
-    libnotify
-    pavucontrol
-    bluetui
-    binutils
-    swaybg
-    nautilus
-    loupe
-    celluloid
-    decibels
-    nil
-    nixfmt
-    python3
-    spotify
-    nodejs
-    pnpm
-    file
-    kdePackages.kdenlive
-  ];
+    packages = with pkgs; [
+      binutils
+      bluetui
+      celluloid
+      decibels
+      file
+      kdePackages.kdenlive
+      libnotify
+      loupe
+      nautilus
+      nil
+      nixfmt
+      nodejs
+      pavucontrol
+      pnpm
+      python3
+      spotify
+      swaybg
+      wl-clipboard
+    ];
+  };
 
-  programs.obs-studio.enable = true;
-  programs.uv.enable = true;
-  programs.firefox.enable = true;
-  programs.yazi.enable = true;
-  programs.prismlauncher.enable = true;
+  programs = {
+    firefox.enable = true;
+    home-manager.enable = true;
+    obs-studio.enable = true;
+    prismlauncher.enable = true;
+    uv.enable = true;
+    yazi.enable = true;
+  };
 
-  services.hyprpolkitagent.enable = true;
-  services.network-manager-applet.enable = true;
-  services.cliphist.enable = true;
+  services = {
+    cliphist.enable = true;
+    hyprpolkitagent.enable = true;
+    network-manager-applet.enable = true;
+  };
 
   # Start nm-applet with --indicator so its icon appears in Waybar's tray
   xsession.preferStatusNotifierItems = true;
 
   news.display = "silent";
-
-  programs.home-manager.enable = true;
 }
