@@ -24,6 +24,7 @@
     ./modules/starship
     ./modules/neovim
     ./modules/claude-code
+    ./modules/opencode
     ./modules/vscodium
     ./modules/rust
     ./modules/bat
@@ -59,7 +60,6 @@
   programs.uv.enable = true;
   programs.firefox.enable = true;
   programs.yazi.enable = true;
-  programs.opencode.enable = true;
   programs.prismlauncher.enable = true;
 
   services.hyprpolkitagent.enable = true;
