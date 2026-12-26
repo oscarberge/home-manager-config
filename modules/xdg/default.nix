@@ -6,6 +6,10 @@
   xdg = {
     enable = true;
 
+    # Shared by the desktop and lock screen.
+    dataFile."wallpaper/current.jpg".source =
+      config.lib.file.mkOutOfStoreSymlink "${config.xdg.userDirs.pictures}/sote-elden-ring.jpg";
+
     terminal-exec = {
       enable = true;
       settings.default = [ "com.mitchellh.ghostty.desktop" ];
