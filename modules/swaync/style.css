@@ -45,8 +45,8 @@
 
 .control-center {
   background: var(--panel);
-  border: none;
-  border-radius: 16px;
+  border: 1px solid var(--edge);
+  border-radius: var(--border-radius);
   box-shadow: none;
   padding: 16px;
 }
@@ -73,6 +73,11 @@
 
 .widgets > .widget:last-child {
   margin-bottom: 0;
+}
+
+.widget-title {
+  /* The header clips its children to its corners, cutting into the button. */
+  border-radius: 0;
 }
 
 .widget-title label {
