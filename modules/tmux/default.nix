@@ -22,6 +22,9 @@
       set -g status-left '#{?client_prefix,#[reverse] PREFIX #[default],[#S]} '
       set -g window-status-current-style 'fg=cyan,bold'
       set -g pane-active-border-style 'fg=cyan'
+
+      set -gw tree-mode-selection-style 'fg=black,bg=cyan,bold'
+      set -gw tree-mode-border-style 'fg=cyan,bg=default'
     '';
   };
 }
