@@ -5,7 +5,7 @@
     enable = true;
     settings = {
       theme = "Darkside";
-      font-size = 11;
+      font-size = 10;
       window-decoration = "none";
       bell-features = "no-title";
       mouse-hide-while-typing = true;
