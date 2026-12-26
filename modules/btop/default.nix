@@ -3,6 +3,9 @@
 {
   programs.btop = {
     enable = true;
-    settings.color_theme = "kanagawa-wave";
+    settings = {
+      update_ms = 200;
+      color_theme = "kanagawa-wave";
+    };
   };
 }
