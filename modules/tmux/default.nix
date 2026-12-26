@@ -12,6 +12,11 @@
       # Let Bash count shell nesting from the start of each pane.
       set-environment -gr SHLVL
 
+      # Start new windows and splits in the active pane's working directory.
+      bind-key c new-window -c '#{pane_current_path}'
+      bind-key '"' split-window -v -c '#{pane_current_path}'
+      bind-key % split-window -h -c '#{pane_current_path}'
+
       bind-key h select-pane -L
       bind-key j select-pane -D
       bind-key k select-pane -U
