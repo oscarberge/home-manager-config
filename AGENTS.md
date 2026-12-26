@@ -11,4 +11,6 @@ nix eval --raw --no-write-lock-file --option allow-import-from-derivation false 
   .#homeConfigurations.osbe.activationPackage.drvPath
 ```
 
+For Home Manager switches, prefer the `hms` Bash alias over spelling out `home-manager switch --flake ...`. If the alias is unavailable in a non-interactive shell, use `bash -ic 'hms'`.
+
 Before any Home Manager or NixOS build, switch, or activation, including through wrappers, show the exact command and wait for explicit approval.
