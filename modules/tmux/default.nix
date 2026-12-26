@@ -1,0 +1,27 @@
+{ ... }:
+
+{
+  programs.tmux = {
+    enable = true;
+    mouse = true;
+    extraConfig = ''
+      # Let Bash count shell nesting from the start of each pane.
+      set-environment -gr SHLVL
+
+      bind-key h select-pane -L
+      bind-key j select-pane -D
+      bind-key k select-pane -U
+      bind-key l select-pane -R
+
+      bind-key -r H resize-pane -L 5
+      bind-key -r J resize-pane -D 5
+      bind-key -r K resize-pane -U 5
+      bind-key -r L resize-pane -R 5
+
+      set -g status-style 'bg=colour237,fg=default'
+      set -g status-left '#{?client_prefix,#[reverse] PREFIX #[default],[#S]} '
+      set -g window-status-current-style 'fg=cyan,bold'
+      set -g pane-active-border-style 'fg=cyan'
+    '';
+  };
+}

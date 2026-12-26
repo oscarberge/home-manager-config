@@ -18,6 +18,7 @@
     ./modules/batsignal
     ./modules/direnv
     ./modules/git
+    ./modules/tmux
     ./modules/ghostty
     ./modules/bash
     ./modules/starship
