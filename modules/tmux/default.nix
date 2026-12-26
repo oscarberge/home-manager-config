@@ -5,6 +5,10 @@
     enable = true;
     mouse = true;
     extraConfig = ''
+      # Send modified keys such as Shift+Enter to OpenCode.
+      set -s extended-keys always
+      set -s extended-keys-format csi-u
+
       # Let Bash count shell nesting from the start of each pane.
       set-environment -gr SHLVL
 
