@@ -27,6 +27,10 @@
       bind-key -r K resize-pane -U 5
       bind-key -r L resize-pane -R 5
 
+      # Open the window and session trees with the larger preview.
+      bind-key w choose-tree -NNZw
+      bind-key s choose-tree -NNZs
+
       set -g status-style 'bg=colour237,fg=default'
       set -g status-left '#{?client_prefix,#[reverse] PREFIX #[default],[#S]} '
       set -g window-status-current-style 'fg=cyan,bold'
