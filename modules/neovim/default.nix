@@ -27,6 +27,7 @@
       shfmt
       rust-analyzer
       clippy
+      clang-tools
     ];
 
     plugins = with pkgs.vimPlugins; [
