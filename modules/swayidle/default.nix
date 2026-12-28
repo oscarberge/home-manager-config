@@ -11,7 +11,7 @@ in
 
     events = {
       lock = lock;
-      before-sleep = lock;
+      before-sleep = "${lock} --no-fade-in";
     };
 
     timeouts = [
