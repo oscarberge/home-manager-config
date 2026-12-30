@@ -11,8 +11,11 @@
       gc = "git commit";
       gd = "git diff";
       gds = "git diff --staged";
-      hms = "home-manager switch --flake ${config.home.homeDirectory}/.config/home-manager#${config.home.username}";
-      nrs = "sudo nixos-rebuild switch --flake ${config.home.homeDirectory}/nixos-config";
+      hms = "home-manager switch --flake ~/.config/home-manager#${config.home.username}";
+      nrs = "sudo nixos-rebuild switch --flake ~/nixos-config";
+      nfu = "nix flake update";
+      hm-update = "( cd ~/.config/home-manager && nfu && hms && gc -m 'flake: update' -- flake.lock )";
+      nixos-update = "( cd ~/nixos-config && nfu && nrs && gc -m 'flake: update' -- flake.lock )";
     };
   };
 }
